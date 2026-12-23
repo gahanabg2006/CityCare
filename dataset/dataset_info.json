@@ -1,0 +1,1106 @@
+{
+  "project": "CityCare - Urban Infrastructure and Maintenance Prediction",
+  "owner": "Member 1 - Maintenance Demand Prediction (shared dataset for all 3 members)",
+  "source": {
+    "name": "311 Service Requests from 2020 to Present",
+    "dataset_id": "erm2-nwe9",
+    "api_endpoint": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+    "metadata_endpoint": "https://data.cityofnewyork.us/api/views/erm2-nwe9.json",
+    "api_rows_updated_at_epoch": 1797993166,
+    "total_2024_records_in_api": 3457597
+  },
+  "download": {
+    "started_at_utc": "2026-12-23T05:19:19.854224+00:00",
+    "finished_at_utc": "2026-12-23T05:21:53.832926+00:00",
+    "duration_seconds": 153.98,
+    "target_sample_size": 50000,
+    "raw_downloaded_records": 50000,
+    "final_records": 50000,
+    "exact_duplicate_rows_before_dedup": 0,
+    "duplicate_unique_keys_removed": 0,
+    "approx_api_requests": 120,
+    "sampling_strategy": {
+      "date_filter": "2024-01-01T00:00:00.000 <= created_date < 2025-01-01T00:00:00.000",
+      "monthly_allocation": "Proportional to actual 2024 monthly API volumes",
+      "windows_per_month": 10,
+      "rotated_hours_of_day": [
+        0,
+        3,
+        6,
+        8,
+        10,
+        12,
+        15,
+        17,
+        20,
+        22
+      ],
+      "page_size": 500,
+      "order": "created_date ASC, unique_key ASC"
+    }
+  },
+  "schema": {
+    "num_columns": 12,
+    "selected_columns": [
+      "unique_key",
+      "created_date",
+      "closed_date",
+      "agency",
+      "agency_name",
+      "complaint_type",
+      "descriptor",
+      "status",
+      "borough",
+      "incident_zip",
+      "latitude",
+      "longitude"
+    ],
+    "columns_metadata": [
+      {
+        "field_name": "unique_key",
+        "display_name": "Unique Key",
+        "api_data_type": "text",
+        "description": "Unique identifier of a Service Request (SR) in the open data set"
+      },
+      {
+        "field_name": "created_date",
+        "display_name": "Created Date",
+        "api_data_type": "calendar_date",
+        "description": "Date SR  was created"
+      },
+      {
+        "field_name": "closed_date",
+        "display_name": "Closed Date",
+        "api_data_type": "calendar_date",
+        "description": "Date SR was closed by responding agency"
+      },
+      {
+        "field_name": "agency",
+        "display_name": "Agency",
+        "api_data_type": "text",
+        "description": "Acronym of responding City Government Agency"
+      },
+      {
+        "field_name": "agency_name",
+        "display_name": "Agency Name",
+        "api_data_type": "text",
+        "description": "Full Agency name of responding City Government Agency"
+      },
+      {
+        "field_name": "complaint_type",
+        "display_name": "Problem (formerly Complaint Type)",
+        "api_data_type": "text",
+        "description": "This is the first level of a hierarchy identifying the topic of the incident or condition.  Problem (formerly Complaint Type) broadly describes the topic of the incident or condition and are defined by the responding agencies. New Problems may be added in response to changes in customer demand."
+      },
+      {
+        "field_name": "descriptor",
+        "display_name": "Problem Detail (formerly Descriptor)",
+        "api_data_type": "text",
+        "description": "This is associated to the Problem (formerly Complaint Type), and provides further detail on the incident or condition. Problem Detail (formerly Descriptor) values are dependent on the Problem, and are not always required in the service request."
+      },
+      {
+        "field_name": "status",
+        "display_name": "Status",
+        "api_data_type": "text",
+        "description": "Status of SR submitted"
+      },
+      {
+        "field_name": "borough",
+        "display_name": "Borough",
+        "api_data_type": "text",
+        "description": "Provided by the submitter and confirmed by geovalidation."
+      },
+      {
+        "field_name": "incident_zip",
+        "display_name": "Incident Zip",
+        "api_data_type": "text",
+        "description": "Incident location zip code, provided by geo validation."
+      },
+      {
+        "field_name": "latitude",
+        "display_name": "Latitude",
+        "api_data_type": "number",
+        "description": "Geo based Lat of the incident location"
+      },
+      {
+        "field_name": "longitude",
+        "display_name": "Longitude",
+        "api_data_type": "number",
+        "description": "Geo based Long of the incident location"
+      }
+    ],
+    "field_notes": {
+      "complaint_type": "Actual API field name for display column 'Problem (formerly Complaint Type)'",
+      "descriptor": "Actual API field name for display column 'Problem Detail (formerly Descriptor)'",
+      "status": "Included alongside the 11 listed fields to explicitly distinguish Closed vs Open/In Progress/Pending/Assigned/Started requests"
+    }
+  },
+  "quality_summary": {
+    "missing_values": {
+      "unique_key": 0,
+      "created_date": 0,
+      "closed_date": 897,
+      "agency": 0,
+      "agency_name": 0,
+      "complaint_type": 0,
+      "descriptor": 610,
+      "status": 0,
+      "borough": 0,
+      "incident_zip": 532,
+      "latitude": 764,
+      "longitude": 764
+    },
+    "missing_percent": {
+      "unique_key": 0.0,
+      "created_date": 0.0,
+      "closed_date": 1.794,
+      "agency": 0.0,
+      "agency_name": 0.0,
+      "complaint_type": 0.0,
+      "descriptor": 1.22,
+      "status": 0.0,
+      "borough": 0.0,
+      "incident_zip": 1.064,
+      "latitude": 1.528,
+      "longitude": 1.528
+    },
+    "invalid_created_dates": 0,
+    "invalid_closed_dates": 0,
+    "created_date_outside_2024": 0,
+    "closed_date_before_created_date": 17,
+    "closed_date_in_future": 0,
+    "invalid_latitude": 0,
+    "invalid_longitude": 0,
+    "nyc_bbox_outliers": 0,
+    "date_range": {
+      "created_date_min": "2024-01-01 00:00:00",
+      "created_date_max": "2024-12-29 00:51:39",
+      "closed_date_min": "2024-01-01 00:12:34",
+      "closed_date_max": "2026-12-16 21:01:40",
+      "unique_days_covered": 120,
+      "unique_hours_covered": 20
+    },
+    "open_vs_closed": {
+      "status_closed": 49489,
+      "status_non_closed": 511,
+      "closed_date_present": 49103,
+      "closed_date_missing": 897,
+      "closed_status_missing_closed_date": 435,
+      "non_closed_status_with_closed_date": 49,
+      "status_counts": {
+        "Closed": 49489,
+        "In Progress": 319,
+        "Open": 97,
+        "Pending": 54,
+        "Assigned": 35,
+        "Unspecified": 3,
+        "Started": 3
+      }
+    },
+    "monthly_distribution": {
+      "2024-01": 4154,
+      "2024-02": 3477,
+      "2024-03": 3856,
+      "2024-04": 3870,
+      "2024-05": 4108,
+      "2024-06": 4429,
+      "2024-07": 4324,
+      "2024-08": 4120,
+      "2024-09": 4438,
+      "2024-10": 4438,
+      "2024-11": 4245,
+      "2024-12": 4541
+    },
+    "borough_distribution": {
+      "BROOKLYN": 15229,
+      "QUEENS": 12024,
+      "BRONX": 10634,
+      "MANHATTAN": 10285,
+      "STATEN ISLAND": 1783,
+      "Unspecified": 45
+    },
+    "agency_distribution": {
+      "NYPD": 23584,
+      "HPD": 10017,
+      "DSNY": 4353,
+      "DOT": 2887,
+      "DEP": 2841,
+      "DPR": 1755,
+      "DOB": 1335,
+      "DOHMH": 1268,
+      "DHS": 820,
+      "TLC": 435,
+      "EDC": 432,
+      "DCWP": 255,
+      "DOE": 17,
+      "OTI": 1
+    },
+    "unique_complaint_types": 161,
+    "top_15_complaint_types": {
+      "Illegal Parking": 7828,
+      "Noise - Residential": 5803,
+      "HEAT/HOT WATER": 4046,
+      "Blocked Driveway": 2703,
+      "Noise - Street/Sidewalk": 2415,
+      "UNSANITARY CONDITION": 1522,
+      "Noise - Commercial": 1094,
+      "Water System": 990,
+      "Street Condition": 974,
+      "Abandoned Vehicle": 918,
+      "Noise": 867,
+      "PAINT/PLASTER": 850,
+      "PLUMBING": 815,
+      "Dirty Condition": 805,
+      "Noise - Vehicle": 735
+    }
+  },
+  "output_files": {
+    "csv_path": "c:\\Users\\HP\\CityCare\\dataset\\citycare_311.csv",
+    "csv_size_bytes": 9095242,
+    "csv_size_mb": 8.674,
+    "report_path": "c:\\Users\\HP\\CityCare\\dataset\\data_quality_report.txt",
+    "info_path": "c:\\Users\\HP\\CityCare\\dataset\\dataset_info.json"
+  },
+  "window_log": [
+    {
+      "month": "2024-01",
+      "window": 1,
+      "start_iso": "2024-01-01T00:00:00.000",
+      "quota": 416,
+      "fetched": 416
+    },
+    {
+      "month": "2024-01",
+      "window": 2,
+      "start_iso": "2024-01-04T03:00:00.000",
+      "quota": 416,
+      "fetched": 416
+    },
+    {
+      "month": "2024-01",
+      "window": 3,
+      "start_iso": "2024-01-07T06:00:00.000",
+      "quota": 416,
+      "fetched": 416
+    },
+    {
+      "month": "2024-01",
+      "window": 4,
+      "start_iso": "2024-01-10T08:00:00.000",
+      "quota": 416,
+      "fetched": 416
+    },
+    {
+      "month": "2024-01",
+      "window": 5,
+      "start_iso": "2024-01-13T10:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-01",
+      "window": 6,
+      "start_iso": "2024-01-16T12:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-01",
+      "window": 7,
+      "start_iso": "2024-01-20T15:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-01",
+      "window": 8,
+      "start_iso": "2024-01-23T17:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-01",
+      "window": 9,
+      "start_iso": "2024-01-26T20:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-01",
+      "window": 10,
+      "start_iso": "2024-01-29T22:00:00.000",
+      "quota": 415,
+      "fetched": 415
+    },
+    {
+      "month": "2024-02",
+      "window": 1,
+      "start_iso": "2024-02-02T03:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 2,
+      "start_iso": "2024-02-04T06:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 3,
+      "start_iso": "2024-02-07T08:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 4,
+      "start_iso": "2024-02-10T10:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 5,
+      "start_iso": "2024-02-13T12:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 6,
+      "start_iso": "2024-02-16T15:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 7,
+      "start_iso": "2024-02-19T17:00:00.000",
+      "quota": 348,
+      "fetched": 348
+    },
+    {
+      "month": "2024-02",
+      "window": 8,
+      "start_iso": "2024-02-22T20:00:00.000",
+      "quota": 347,
+      "fetched": 347
+    },
+    {
+      "month": "2024-02",
+      "window": 9,
+      "start_iso": "2024-02-25T22:00:00.000",
+      "quota": 347,
+      "fetched": 347
+    },
+    {
+      "month": "2024-02",
+      "window": 10,
+      "start_iso": "2024-02-28T00:00:00.000",
+      "quota": 347,
+      "fetched": 347
+    },
+    {
+      "month": "2024-03",
+      "window": 1,
+      "start_iso": "2024-03-01T06:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 2,
+      "start_iso": "2024-03-04T08:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 3,
+      "start_iso": "2024-03-07T10:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 4,
+      "start_iso": "2024-03-10T12:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 5,
+      "start_iso": "2024-03-13T15:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 6,
+      "start_iso": "2024-03-16T17:00:00.000",
+      "quota": 386,
+      "fetched": 386
+    },
+    {
+      "month": "2024-03",
+      "window": 7,
+      "start_iso": "2024-03-20T20:00:00.000",
+      "quota": 385,
+      "fetched": 385
+    },
+    {
+      "month": "2024-03",
+      "window": 8,
+      "start_iso": "2024-03-23T22:00:00.000",
+      "quota": 385,
+      "fetched": 385
+    },
+    {
+      "month": "2024-03",
+      "window": 9,
+      "start_iso": "2024-03-26T00:00:00.000",
+      "quota": 385,
+      "fetched": 385
+    },
+    {
+      "month": "2024-03",
+      "window": 10,
+      "start_iso": "2024-03-29T03:00:00.000",
+      "quota": 385,
+      "fetched": 385
+    },
+    {
+      "month": "2024-04",
+      "window": 1,
+      "start_iso": "2024-04-02T08:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 2,
+      "start_iso": "2024-04-04T10:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 3,
+      "start_iso": "2024-04-08T12:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 4,
+      "start_iso": "2024-04-10T15:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 5,
+      "start_iso": "2024-04-14T17:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 6,
+      "start_iso": "2024-04-16T20:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 7,
+      "start_iso": "2024-04-20T22:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 8,
+      "start_iso": "2024-04-22T00:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 9,
+      "start_iso": "2024-04-26T03:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-04",
+      "window": 10,
+      "start_iso": "2024-04-28T06:00:00.000",
+      "quota": 387,
+      "fetched": 387
+    },
+    {
+      "month": "2024-05",
+      "window": 1,
+      "start_iso": "2024-05-01T10:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 2,
+      "start_iso": "2024-05-04T12:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 3,
+      "start_iso": "2024-05-07T15:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 4,
+      "start_iso": "2024-05-10T17:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 5,
+      "start_iso": "2024-05-13T20:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 6,
+      "start_iso": "2024-05-16T22:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 7,
+      "start_iso": "2024-05-20T00:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 8,
+      "start_iso": "2024-05-23T03:00:00.000",
+      "quota": 411,
+      "fetched": 411
+    },
+    {
+      "month": "2024-05",
+      "window": 9,
+      "start_iso": "2024-05-26T06:00:00.000",
+      "quota": 410,
+      "fetched": 410
+    },
+    {
+      "month": "2024-05",
+      "window": 10,
+      "start_iso": "2024-05-29T08:00:00.000",
+      "quota": 410,
+      "fetched": 410
+    },
+    {
+      "month": "2024-06",
+      "window": 1,
+      "start_iso": "2024-06-02T12:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 2,
+      "start_iso": "2024-06-04T15:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 3,
+      "start_iso": "2024-06-08T17:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 4,
+      "start_iso": "2024-06-10T20:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 5,
+      "start_iso": "2024-06-14T22:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 6,
+      "start_iso": "2024-06-16T00:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 7,
+      "start_iso": "2024-06-20T03:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 8,
+      "start_iso": "2024-06-22T06:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 9,
+      "start_iso": "2024-06-26T08:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-06",
+      "window": 10,
+      "start_iso": "2024-06-28T10:00:00.000",
+      "quota": 442,
+      "fetched": 442
+    },
+    {
+      "month": "2024-07",
+      "window": 1,
+      "start_iso": "2024-07-01T15:00:00.000",
+      "quota": 433,
+      "fetched": 433
+    },
+    {
+      "month": "2024-07",
+      "window": 2,
+      "start_iso": "2024-07-04T17:00:00.000",
+      "quota": 433,
+      "fetched": 433
+    },
+    {
+      "month": "2024-07",
+      "window": 3,
+      "start_iso": "2024-07-07T20:00:00.000",
+      "quota": 433,
+      "fetched": 433
+    },
+    {
+      "month": "2024-07",
+      "window": 4,
+      "start_iso": "2024-07-10T22:00:00.000",
+      "quota": 433,
+      "fetched": 433
+    },
+    {
+      "month": "2024-07",
+      "window": 5,
+      "start_iso": "2024-07-13T00:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-07",
+      "window": 6,
+      "start_iso": "2024-07-16T03:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-07",
+      "window": 7,
+      "start_iso": "2024-07-20T06:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-07",
+      "window": 8,
+      "start_iso": "2024-07-23T08:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-07",
+      "window": 9,
+      "start_iso": "2024-07-26T10:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-07",
+      "window": 10,
+      "start_iso": "2024-07-29T12:00:00.000",
+      "quota": 432,
+      "fetched": 432
+    },
+    {
+      "month": "2024-08",
+      "window": 1,
+      "start_iso": "2024-08-02T17:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 2,
+      "start_iso": "2024-08-05T20:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 3,
+      "start_iso": "2024-08-08T22:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 4,
+      "start_iso": "2024-08-11T00:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 5,
+      "start_iso": "2024-08-14T03:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 6,
+      "start_iso": "2024-08-17T06:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 7,
+      "start_iso": "2024-08-20T08:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 8,
+      "start_iso": "2024-08-23T10:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 9,
+      "start_iso": "2024-08-26T12:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-08",
+      "window": 10,
+      "start_iso": "2024-08-29T15:00:00.000",
+      "quota": 412,
+      "fetched": 412
+    },
+    {
+      "month": "2024-09",
+      "window": 1,
+      "start_iso": "2024-09-01T20:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 2,
+      "start_iso": "2024-09-04T22:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 3,
+      "start_iso": "2024-09-07T00:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 4,
+      "start_iso": "2024-09-10T03:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 5,
+      "start_iso": "2024-09-13T06:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 6,
+      "start_iso": "2024-09-16T08:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 7,
+      "start_iso": "2024-09-19T10:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 8,
+      "start_iso": "2024-09-22T12:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-09",
+      "window": 9,
+      "start_iso": "2024-09-25T15:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-09",
+      "window": 10,
+      "start_iso": "2024-09-28T17:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-10",
+      "window": 1,
+      "start_iso": "2024-10-02T22:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 2,
+      "start_iso": "2024-10-05T00:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 3,
+      "start_iso": "2024-10-08T03:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 4,
+      "start_iso": "2024-10-11T06:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 5,
+      "start_iso": "2024-10-14T08:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 6,
+      "start_iso": "2024-10-17T10:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 7,
+      "start_iso": "2024-10-20T12:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 8,
+      "start_iso": "2024-10-23T15:00:00.000",
+      "quota": 444,
+      "fetched": 444
+    },
+    {
+      "month": "2024-10",
+      "window": 9,
+      "start_iso": "2024-10-26T17:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-10",
+      "window": 10,
+      "start_iso": "2024-10-29T20:00:00.000",
+      "quota": 443,
+      "fetched": 443
+    },
+    {
+      "month": "2024-11",
+      "window": 1,
+      "start_iso": "2024-11-01T00:00:00.000",
+      "quota": 425,
+      "fetched": 425
+    },
+    {
+      "month": "2024-11",
+      "window": 2,
+      "start_iso": "2024-11-04T03:00:00.000",
+      "quota": 425,
+      "fetched": 425
+    },
+    {
+      "month": "2024-11",
+      "window": 3,
+      "start_iso": "2024-11-07T06:00:00.000",
+      "quota": 425,
+      "fetched": 425
+    },
+    {
+      "month": "2024-11",
+      "window": 4,
+      "start_iso": "2024-11-10T08:00:00.000",
+      "quota": 425,
+      "fetched": 425
+    },
+    {
+      "month": "2024-11",
+      "window": 5,
+      "start_iso": "2024-11-13T10:00:00.000",
+      "quota": 425,
+      "fetched": 425
+    },
+    {
+      "month": "2024-11",
+      "window": 6,
+      "start_iso": "2024-11-16T12:00:00.000",
+      "quota": 424,
+      "fetched": 424
+    },
+    {
+      "month": "2024-11",
+      "window": 7,
+      "start_iso": "2024-11-19T15:00:00.000",
+      "quota": 424,
+      "fetched": 424
+    },
+    {
+      "month": "2024-11",
+      "window": 8,
+      "start_iso": "2024-11-22T17:00:00.000",
+      "quota": 424,
+      "fetched": 424
+    },
+    {
+      "month": "2024-11",
+      "window": 9,
+      "start_iso": "2024-11-25T20:00:00.000",
+      "quota": 424,
+      "fetched": 424
+    },
+    {
+      "month": "2024-11",
+      "window": 10,
+      "start_iso": "2024-11-28T22:00:00.000",
+      "quota": 424,
+      "fetched": 424
+    },
+    {
+      "month": "2024-12",
+      "window": 1,
+      "start_iso": "2024-12-02T03:00:00.000",
+      "quota": 455,
+      "fetched": 455
+    },
+    {
+      "month": "2024-12",
+      "window": 2,
+      "start_iso": "2024-12-05T06:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 3,
+      "start_iso": "2024-12-08T08:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 4,
+      "start_iso": "2024-12-11T10:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 5,
+      "start_iso": "2024-12-14T12:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 6,
+      "start_iso": "2024-12-17T15:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 7,
+      "start_iso": "2024-12-20T17:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 8,
+      "start_iso": "2024-12-23T20:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 9,
+      "start_iso": "2024-12-26T22:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    },
+    {
+      "month": "2024-12",
+      "window": 10,
+      "start_iso": "2024-12-29T00:00:00.000",
+      "quota": 454,
+      "fetched": 454
+    }
+  ]
+}
