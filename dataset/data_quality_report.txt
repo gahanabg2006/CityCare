@@ -1,0 +1,300 @@
+CityCare – NYC 311 Service Requests (2024) Data Quality Report
+======================================================================
+Generated (UTC):              2026-12-23 05:21:53 UTC
+Source API Endpoint:          https://data.cityofnewyork.us/resource/erm2-nwe9.json
+Source Metadata Endpoint:     https://data.cityofnewyork.us/api/views/erm2-nwe9.json
+Source Dataset Name:          311 Service Requests from 2020 to Present
+Source Total 2024 Records:    3,457,597
+Output CSV File:              c:\Users\HP\CityCare\dataset\citycare_311.csv
+Output CSV Size:              8.67 MB
+
+1. RECORD & COLUMN COUNTS
+----------------------------------------------------------------------
+Raw downloaded records:       50,000
+Final unique records:         50,000
+Number of columns:            12
+Columns:                      unique_key, created_date, closed_date, agency, agency_name, complaint_type, descriptor, status, borough, incident_zip, latitude, longitude
+
+Note on API field mapping:
+  - complaint_type -> Display name: 'Problem (formerly Complaint Type)'
+  - descriptor     -> Display name: 'Problem Detail (formerly Descriptor)'
+  - status         -> Included alongside the 11 listed fields so open vs closed
+                      request states are explicitly preserved.
+
+2. DUPLICATE CHECK
+----------------------------------------------------------------------
+Exact duplicate rows before dedup:         0
+Duplicate unique_key rows removed:         0
+Duplicate unique_key rows remaining:       0
+
+3. MISSING VALUES PER COLUMN
+----------------------------------------------------------------------
+Column                 |  Missing |  Percent | Blank Strings
+-----------------------+----------+----------+--------------
+unique_key             |        0 |   0.000% |           n/a
+created_date           |        0 |   0.000% |           n/a
+closed_date            |      897 |   1.794% |           n/a
+agency                 |        0 |   0.000% |             0
+agency_name            |        0 |   0.000% |             0
+complaint_type         |        0 |   0.000% |             0
+descriptor             |      610 |   1.220% |             0
+status                 |        0 |   0.000% |             0
+borough                |        0 |   0.000% |             0
+incident_zip           |      532 |   1.064% |             0
+latitude               |      764 |   1.528% |           n/a
+longitude              |      764 |   1.528% |           n/a
+
+4. DATE RANGE & VALIDITY CHECKS
+----------------------------------------------------------------------
+created_date min:             2024-01-01 00:00:00
+created_date max:             2024-12-29 00:51:39
+closed_date min:              2024-01-01 00:12:34
+closed_date max:              2026-12-16 21:01:40
+Invalid created_date strings: 0
+Invalid closed_date strings:  0
+created_date outside 2024:    0
+closed_date < created_date:   17
+closed_date in future:        0
+Unique calendar days covered: 120 (out of 366 in 2024)
+Unique hours of day covered:  20 (out of 24)
+
+5. COORDINATE VALIDITY CHECKS
+----------------------------------------------------------------------
+Invalid latitude strings:     0
+Invalid longitude strings:    0
+Rows outside NYC approx bbox: 0 (lat 40.4..41.0, lon -74.3..-73.6)
+
+6. OPEN VS CLOSED SERVICE REQUESTS
+----------------------------------------------------------------------
+Status == 'Closed':           49,489 (98.98%)
+Non-Closed (open/active/etc): 511 (1.02%)
+Rows with closed_date filled: 49,103 (98.21%)
+Rows with closed_date null:   897 (1.79%)
+Closed status w/ null date:   435
+Non-closed w/ closed_date:    49
+
+Detailed status breakdown:
+  Closed                   :  49,489 (98.978%)
+  In Progress              :     319 ( 0.638%)
+  Open                     :      97 ( 0.194%)
+  Pending                  :      54 ( 0.108%)
+  Assigned                 :      35 ( 0.070%)
+  Unspecified              :       3 ( 0.006%)
+  Started                  :       3 ( 0.006%)
+
+7. MONTHLY SAMPLE DISTRIBUTION (2024)
+----------------------------------------------------------------------
+Month      |   Sample | Sample % |  API Total |   API %
+-----------+----------+----------+------------+--------
+2024-01    |    4,154 |    8.31% |    287,253 |   8.31%
+2024-02    |    3,477 |    6.95% |    240,474 |   6.95%
+2024-03    |    3,856 |    7.71% |    266,667 |   7.71%
+2024-04    |    3,870 |    7.74% |    267,623 |   7.74%
+2024-05    |    4,108 |    8.22% |    284,062 |   8.22%
+2024-06    |    4,429 |    8.86% |    306,255 |   8.86%
+2024-07    |    4,324 |    8.65% |    299,008 |   8.65%
+2024-08    |    4,120 |    8.24% |    284,926 |   8.24%
+2024-09    |    4,438 |    8.88% |    306,861 |   8.87%
+2024-10    |    4,438 |    8.88% |    306,879 |   8.88%
+2024-11    |    4,245 |    8.49% |    293,572 |   8.49%
+2024-12    |    4,541 |    9.08% |    314,017 |   9.08%
+
+8. BOROUGH DISTRIBUTION
+----------------------------------------------------------------------
+  BROOKLYN                 :  15,229 ( 30.46%)
+  QUEENS                   :  12,024 ( 24.05%)
+  BRONX                    :  10,634 ( 21.27%)
+  MANHATTAN                :  10,285 ( 20.57%)
+  STATEN ISLAND            :   1,783 (  3.57%)
+  Unspecified              :      45 (  0.09%)
+
+9. AGENCY DISTRIBUTION
+----------------------------------------------------------------------
+  NYPD                     :  23,584 ( 47.17%)
+  HPD                      :  10,017 ( 20.03%)
+  DSNY                     :   4,353 (  8.71%)
+  DOT                      :   2,887 (  5.77%)
+  DEP                      :   2,841 (  5.68%)
+  DPR                      :   1,755 (  3.51%)
+  DOB                      :   1,335 (  2.67%)
+  DOHMH                    :   1,268 (  2.54%)
+  DHS                      :     820 (  1.64%)
+  TLC                      :     435 (  0.87%)
+  EDC                      :     432 (  0.86%)
+  DCWP                     :     255 (  0.51%)
+  DOE                      :      17 (  0.03%)
+  OTI                      :       1 (  0.00%)
+
+10. COMPLAINT CATEGORY DISTRIBUTION (complaint_type — 161 unique categories)
+----------------------------------------------------------------------
+All categories sorted by frequency:
+  Illegal Parking                                   :   7,828 (15.656%)
+  Noise - Residential                               :   5,803 (11.606%)
+  HEAT/HOT WATER                                    :   4,046 ( 8.092%)
+  Blocked Driveway                                  :   2,703 ( 5.406%)
+  Noise - Street/Sidewalk                           :   2,415 ( 4.830%)
+  UNSANITARY CONDITION                              :   1,522 ( 3.044%)
+  Noise - Commercial                                :   1,094 ( 2.188%)
+  Water System                                      :     990 ( 1.980%)
+  Street Condition                                  :     974 ( 1.948%)
+  Abandoned Vehicle                                 :     918 ( 1.836%)
+  Noise                                             :     867 ( 1.734%)
+  PAINT/PLASTER                                     :     850 ( 1.700%)
+  PLUMBING                                          :     815 ( 1.630%)
+  Dirty Condition                                   :     805 ( 1.610%)
+  Noise - Vehicle                                   :     735 ( 1.470%)
+  Derelict Vehicles                                 :     734 ( 1.468%)
+  Encampment                                        :     692 ( 1.384%)
+  Traffic Signal Condition                          :     691 ( 1.382%)
+  WATER LEAK                                        :     613 ( 1.226%)
+  Homeless Person Assistance                        :     610 ( 1.220%)
+  DOOR/WINDOW                                       :     567 ( 1.134%)
+  Rodent                                            :     551 ( 1.102%)
+  Illegal Dumping                                   :     548 ( 1.096%)
+  Missed Collection                                 :     508 ( 1.016%)
+  General Construction/Plumbing                     :     499 ( 0.998%)
+  Street Light Condition                            :     492 ( 0.984%)
+  Noise - Helicopter                                :     432 ( 0.864%)
+  Sewer                                             :     415 ( 0.830%)
+  Damaged Tree                                      :     411 ( 0.822%)
+  GENERAL                                           :     410 ( 0.820%)
+  ELECTRIC                                          :     368 ( 0.736%)
+  Vendor Enforcement                                :     357 ( 0.714%)
+  Maintenance or Facility                           :     340 ( 0.680%)
+  Graffiti                                          :     338 ( 0.676%)
+  Drug Activity                                     :     336 ( 0.672%)
+  FLOORING/STAIRS                                   :     332 ( 0.664%)
+  Non-Emergency Police Matter                       :     331 ( 0.662%)
+  Lead                                              :     325 ( 0.650%)
+  Sidewalk Condition                                :     306 ( 0.612%)
+  APPLIANCE                                         :     294 ( 0.588%)
+  New Tree Request                                  :     294 ( 0.588%)
+  Obstruction                                       :     290 ( 0.580%)
+  Building/Use                                      :     283 ( 0.566%)
+  Elevator                                          :     260 ( 0.520%)
+  Consumer Complaint                                :     255 ( 0.510%)
+  For Hire Vehicle Complaint                        :     235 ( 0.470%)
+  Overgrown Tree/Branches                           :     232 ( 0.464%)
+  Illegal Fireworks                                 :     208 ( 0.416%)
+  Residential Disposal Complaint                    :     201 ( 0.402%)
+  Panhandling                                       :     190 ( 0.380%)
+  Food Establishment                                :     164 ( 0.328%)
+  SAFETY                                            :     155 ( 0.310%)
+  Dead Animal                                       :     150 ( 0.300%)
+  Animal-Abuse                                      :     142 ( 0.284%)
+  Traffic                                           :     128 ( 0.256%)
+  Dead/Dying Tree                                   :     124 ( 0.248%)
+  Air Quality                                       :     120 ( 0.240%)
+  Indoor Air Quality                                :     114 ( 0.228%)
+  Root/Sewer/Sidewalk Condition                     :     113 ( 0.226%)
+  Noise - Park                                      :     109 ( 0.218%)
+  Mobile Food Vendor                                :     104 ( 0.208%)
+  Street Sweeping Complaint                         :      98 ( 0.196%)
+  Taxi Complaint                                    :      92 ( 0.184%)
+  Lost Property                                     :      87 ( 0.174%)
+  Food Poisoning                                    :      85 ( 0.170%)
+  Curb Condition                                    :      85 ( 0.170%)
+  Illegal Tree Damage                               :      83 ( 0.166%)
+  Animal in a Park                                  :      76 ( 0.152%)
+  Outdoor Dining                                    :      70 ( 0.140%)
+  Street Sign - Damaged                             :      65 ( 0.130%)
+  Real Time Enforcement                             :      64 ( 0.128%)
+  Illegal Posting                                   :      63 ( 0.126%)
+  Violation of Park Rules                           :      62 ( 0.124%)
+  Special Projects Inspection Team (SPIT)           :      58 ( 0.116%)
+  Drinking                                          :      58 ( 0.116%)
+  Smoking or Vaping                                 :      51 ( 0.102%)
+  Highway Condition                                 :      49 ( 0.098%)
+  Sanitation Worker or Vehicle Complaint            :      49 ( 0.098%)
+  Emergency Response Team (ERT)                     :      48 ( 0.096%)
+  Litter Basket Request                             :      47 ( 0.094%)
+  Street Sign - Missing                             :      45 ( 0.090%)
+  Commercial Disposal Complaint                     :      43 ( 0.086%)
+  Snow or Ice                                       :      38 ( 0.076%)
+  Street Sign - Dangling                            :      37 ( 0.074%)
+  Water Conservation                                :      37 ( 0.074%)
+  Plumbing                                          :      35 ( 0.070%)
+  Boilers                                           :      34 ( 0.068%)
+  Unsanitary Animal Pvt Property                    :      34 ( 0.068%)
+  Abandoned Bike                                    :      32 ( 0.064%)
+  Electrical                                        :      32 ( 0.064%)
+  Bike/Roller/Skate Chronic                         :      31 ( 0.062%)
+  Lot Condition                                     :      31 ( 0.062%)
+  ELEVATOR                                          :      26 ( 0.052%)
+  Broken Parking Meter                              :      26 ( 0.052%)
+  Noise - House of Worship                          :      21 ( 0.042%)
+  Sewer Maintenance                                 :      20 ( 0.040%)
+  Hazardous Materials                               :      20 ( 0.040%)
+  Dumpster Complaint                                :      20 ( 0.040%)
+  Unsanitary Pigeon Condition                       :      20 ( 0.040%)
+  Standing Water                                    :      20 ( 0.040%)
+  OUTSIDE BUILDING                                  :      19 ( 0.038%)
+  Wood Pile Remaining                               :      17 ( 0.034%)
+  Day Care                                          :      17 ( 0.034%)
+  Construction Lead Dust                            :      17 ( 0.034%)
+  School Maintenance                                :      17 ( 0.034%)
+  Litter Basket Complaint                           :      16 ( 0.032%)
+  Disorderly Youth                                  :      16 ( 0.032%)
+  Asbestos                                          :      15 ( 0.030%)
+  Unleashed Dog                                     :      15 ( 0.030%)
+  Smoking                                           :      14 ( 0.028%)
+  Urinating in Public                               :      14 ( 0.028%)
+  Water Quality                                     :      13 ( 0.026%)
+  Bus Stop Shelter Complaint                        :      12 ( 0.024%)
+  Investigations and Discipline (IAD)               :      12 ( 0.024%)
+  Drinking Water                                    :      11 ( 0.022%)
+  Non-Residential Heat                              :      10 ( 0.020%)
+  Taxi Report                                       :      10 ( 0.020%)
+  Industrial Waste                                  :      10 ( 0.020%)
+  Bridge Condition                                  :       9 ( 0.018%)
+  Water Maintenance                                 :       9 ( 0.018%)
+  E-Scooter                                         :       8 ( 0.016%)
+  Ferry Inquiry                                     :       6 ( 0.012%)
+  Indoor Sewage                                     :       6 ( 0.012%)
+  Plant                                             :       6 ( 0.012%)
+  For Hire Vehicle Report                           :       5 ( 0.010%)
+  Ferry Complaint                                   :       5 ( 0.010%)
+  Harboring Bees/Wasps                              :       5 ( 0.010%)
+  Mold                                              :       4 ( 0.008%)
+  Unsanitary Animal Facility                        :       4 ( 0.008%)
+  Mosquitoes                                        :       4 ( 0.008%)
+  Uprooted Stump                                    :       3 ( 0.006%)
+  Illegal Animal Kept as Pet                        :       3 ( 0.006%)
+  Bus Stop Shelter Placement                        :       3 ( 0.006%)
+  Scaffold Safety                                   :       3 ( 0.006%)
+  Highway Sign - Damaged                            :       2 ( 0.004%)
+  Seasonal Collection                               :       2 ( 0.004%)
+  BEST/Site Safety                                  :       2 ( 0.004%)
+  Green Taxi Complaint                              :       2 ( 0.004%)
+  DEP Street Condition                              :       2 ( 0.004%)
+  Dispatched Taxi Complaint                         :       2 ( 0.004%)
+  Poison Ivy                                        :       2 ( 0.004%)
+  Highway Sign - Missing                            :       1 ( 0.002%)
+  Building Drinking Water Tank                      :       1 ( 0.002%)
+  Pet Shop                                          :       1 ( 0.002%)
+  Borough Office                                    :       1 ( 0.002%)
+  Highway Sign - Dangling                           :       1 ( 0.002%)
+  Tattooing                                         :       1 ( 0.002%)
+  Taxi Compliment                                   :       1 ( 0.002%)
+  Special Operations                                :       1 ( 0.002%)
+  Cranes and Derricks                               :       1 ( 0.002%)
+  Found Property                                    :       1 ( 0.002%)
+  Animal Facility - No Permit                       :       1 ( 0.002%)
+  LinkNYC                                           :       1 ( 0.002%)
+  Beach/Pool/Sauna Complaint                        :       1 ( 0.002%)
+  Adopt-A-Basket                                    :       1 ( 0.002%)
+  Lifeguard                                         :       1 ( 0.002%)
+  Illegal Animal Sold                               :       1 ( 0.002%)
+  Bike Rack                                         :       1 ( 0.002%)
+  Bench                                             :       1 ( 0.002%)
+  Facade Insp Safety Pgm                            :       1 ( 0.002%)
+  AHV Inspection Unit                               :       1 ( 0.002%)
+
+11. INTEGRITY NOTES
+----------------------------------------------------------------------
+- No missing values or target fields were fabricated or imputed.
+- Both closed and non-closed (open/in-progress/pending/assigned/started) requests are preserved.
+- Records were sampled proportionally by month across Jan–Dec 2024 across 10
+  evenly spaced day windows per month with rotated hours of day.
+- Invalid/anomalous records (if any above) are flagged for team review rather than
+  silently altered.
